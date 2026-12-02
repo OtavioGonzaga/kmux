@@ -7,6 +7,10 @@ Versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Update CLI and runtime dependencies while retaining Rust 1.89 support.
+
 ## [0.5.0] - 2026-10-02
 
 ### Changed
