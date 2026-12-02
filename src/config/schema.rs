@@ -1132,7 +1132,6 @@ impl ConfigDecoder for YamlConfigDecoder {
                 max_recorded_anchor_bytes: MAX_CONFIG_BYTES,
                 max_total_scalar_bytes: MAX_CONFIG_BYTES,
             },
-            emit_comments: false,
             duplicate_keys: serde_saphyr::DuplicateKeyPolicy::Error,
             merge_keys: serde_saphyr::MergeKeyPolicy::Error,
             alias_limits: serde_saphyr::alias_limits! {
@@ -1324,6 +1323,13 @@ mod tests {
         ));
         fs::remove_file(unknown_field).unwrap();
         fs::remove_file(unknown_agent).unwrap();
+    }
+
+    #[test]
+    fn accepts_yaml_comments() {
+        let path = write_config("yaml", "# configuration\nversion: 1 # schema version\n");
+        assert!(Config::load(&path).is_ok());
+        fs::remove_file(path).unwrap();
     }
 
     #[test]
