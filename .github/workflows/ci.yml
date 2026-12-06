@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: dprint/check@371a959e3c77f34a76a03d2c50df2e3f2302d016 # v2
+      - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2
         with:
           dprint-version: 0.57.4
           cache: true
